@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function Home() {
   return (
     <div className="site-shell">
@@ -20,7 +22,7 @@ export default function Home() {
             <p>I double-majored in computer science and business at KAIST in South Korea. I’m now a software engineer.</p>
           </div>
           <div className="portrait">
-            <Image src="/images/hoang.jpg" alt="Hoang smiling at the camera" width={1000} height={667} preload />
+            <Image src={`${basePath}/images/hoang.jpg`} alt="Hoang smiling at the camera" width={1000} height={667} preload />
           </div>
         </section>
 
@@ -29,7 +31,7 @@ export default function Home() {
           <div className="achievement-grid">
             <article className="achievement app">
               <header className="achievement-header">
-                <Image src="/images/luveri.png" alt="" width={42} height={42} />
+                <Image src={`${basePath}/images/luveri.png`} alt="" width={42} height={42} />
                 <h3>Luveri</h3>
               </header>
               <p className="metric">500,000</p>
