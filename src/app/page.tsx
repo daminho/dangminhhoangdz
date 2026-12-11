@@ -36,7 +36,7 @@ export default function Home() {
               </header>
               <p className="metric">500,000</p>
               <p className="metric-label">Downloads across iOS and Android</p>
-              <p className="achievement-description">I helped build an app that brings couples closer when they live far apart.</p>
+              <p className="achievement-description">I helped build Luveri, an app for long-distance couples. We shut it down in 2023.</p>
             </article>
             <article className="achievement running">
               <header className="achievement-header">
