@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light;
+  --paper: oklch(97% 0.013 76);
+  --ink: oklch(23% 0.028 318);
+  --muted: oklch(40% 0.028 318);
+  --accent: oklch(46% 0.17 30);
+  --line: oklch(86% 0.022 65);
+  --violet: oklch(92% 0.042 305);
+  --mint: oklch(94% 0.044 155);
+  --display: Georgia, "Times New Roman", serif;
+  --body: "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.site-shell {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 48px);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  padding: 12px;
+  background: var(--paper);
+  transform: translateY(-110%);
+  z-index: 1;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font: bold 2rem/1 var(--display);
+  letter-spacing: -0.08em;
+  text-decoration: none;
+}
+
+.wordmark span, .intro h1 span { color: var(--accent); }
+
+.site-header nav {
+  display: flex;
+  gap: clamp(12px, 4vw, 32px);
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 5vw, 60px);
+  padding-block: clamp(32px, 7vw, 88px);
+}
+
+.intro h1 {
+  font: normal clamp(2.9rem, 8.5vw, 6.4rem)/0.96 var(--display);
+  letter-spacing: -0.075em;
+  margin-bottom: 20px;
+}
+
+.intro h1 span { display: block; font-style: italic; }
+
+.intro p {
+  max-width: 45ch;
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.intro p + p { margin-top: 12px; }
+.intro strong { color: var(--ink); }
+
+.portrait {
+  overflow: hidden;
+  aspect-ratio: 1.6;
+  border-radius: 16px;
+  background: var(--line);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+}
+
+.achievements {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 5vw, 52px);
+}
+
+h2 {
+  font: normal clamp(2.15rem, 5vw, 3.4rem)/1.04 var(--display);
+  letter-spacing: -0.055em;
+}
+
+.achievement-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.achievement {
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.app { background: var(--violet); }
+.running { background: var(--mint); }
+
+.achievement-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.achievement-header img { border-radius: 8px; }
+.achievement-header h3 { font-size: 1rem; }
+
+.track-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 1.4rem;
+}
+
+.metric {
+  margin-block: 20px 6px;
+  font: normal clamp(3rem, 12vw, 6rem)/0.96 var(--display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.075em;
+}
+
+.metric-label { font-weight: 700; }
+.achievement-description { margin-top: 12px; max-width: 36ch; line-height: 1.5; }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  background: var(--ink);
+  color: var(--paper);
+  margin-bottom: clamp(16px, 5vw, 48px);
+  padding: clamp(24px, 5vw, 52px);
+  border-radius: 16px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding-inline: 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact a:hover { background: var(--paper); color: var(--ink); }
+.contact a:focus-visible { outline-color: var(--paper); }
+
+@media (min-width: 720px) {
+  .intro { grid-template-columns: 1.08fr 1fr; }
+  .portrait { aspect-ratio: 1.15; }
+  .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
