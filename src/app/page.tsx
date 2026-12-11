@@ -45,7 +45,7 @@ export default function Home() {
               </header>
               <p className="metric">1:52</p>
               <p className="metric-label">Half marathon finish</p>
-              <p className="achievement-description">I’m training for a sub-4-hour full marathon at SCMC 2027.</p>
+              <p className="achievement-description">I’m training for a sub-4-hour full marathon at HCMC 2027.</p>
             </article>
           </div>
         </section>
